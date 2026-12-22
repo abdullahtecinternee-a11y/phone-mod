@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "phonemod",
+  "version": "1.0.0",
+  "name": "Phone Mod",
+  "environment": "client",
+  "entrypoints": { "client": ["phone.PhoneMod"] },
+  "depends": { "minecraft": "1.21.5", "fabric-api": "*", "mcef": "*" }
+}
