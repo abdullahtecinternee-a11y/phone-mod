@@ -11,9 +11,10 @@ jobs:
       - name: Download browser library
         run: |
           mkdir libs
-          url=$(curl -sfG https://api.modrinth.com/v2/project/mcef-keksuccino/version --data-urlencode 'game_versions=["1.21.5"]' --data-urlencode 'loaders=["fabric"]' | jq -r '.[0].files[0].url')
-          echo "$url"
-          curl -sfL "$url" -o libs/mcef.jar
+          curl -sSfG https://api.modrinth.com/v2/project/rinku/version --data-urlencode 'game_versions=["1.21.5"]' --data-urlencode 'loaders=["fabric"]' -o versions.json
+          jq -r '.[].files[].filename' versions.json
+          url=$(jq -r '[.[].files[] | select(.filename|test("^mcef_fabric.*[.]jar$"))][0].url' versions.json)
+          curl -sSfL "$url" -o libs/mcef.jar
       - run: bash gradlew build
       - uses: actions/upload-artifact@v4
         with:
